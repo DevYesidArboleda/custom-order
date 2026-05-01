@@ -1,0 +1,8 @@
+query GetMyProfile {
+  profile: getProfile @context(provider: "vtex.store-graphql") {
+    id
+    email
+    firstName
+    lastName
+  }
+}

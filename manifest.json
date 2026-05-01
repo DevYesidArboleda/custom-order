@@ -1,0 +1,24 @@
+{
+  "name": "components",
+  "vendor": "laumayerb2b",
+  "version": "0.0.0",
+  "vtex-version": "0.0.0",
+  "builders": {
+    "react": "3.x",
+    "store": "0.x",
+    "messages": "1.x"
+  },
+  "title": "Hello React",
+  "description": "App for creating a minimal React setup for VTEX IO",
+  "scripts": {
+    "postreleasy": "vtex publish --verbose"
+  },
+  "dependencies": {
+    "vtex.store": "2.x",
+    "vtex.slider-layout": "0.x",
+    "vtex.styleguide": "9.x",
+    "vtex.b2b-organizations-graphql": "0.x",
+    "vtex.storefront-permissions": "1.x"
+  },
+  "$schema": "https://raw.githubusercontent.com/vtex/node-vtex-api/master/gen/manifest.schema"
+}

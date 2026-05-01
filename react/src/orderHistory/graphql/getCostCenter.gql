@@ -1,0 +1,20 @@
+# graphql/getCostCenter.gql
+query GetCostCenterStorefront($id: ID) {
+  getCostCenterByIdStorefront(id: $id)
+    @context(provider: "vtex.b2b-organizations-graphql") {
+    id
+    name
+    businessDocument
+    stateRegistration
+    phoneNumber
+    addresses {
+      city
+      state
+      country
+    }
+    customFields {
+      name
+      value
+    }
+  }
+}

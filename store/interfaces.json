@@ -1,0 +1,8 @@
+{
+  "hello-react": {
+    "component": "HelloWorld"
+  },
+  "orders-history": {
+    "component": "OrderHistory"
+  }
+}

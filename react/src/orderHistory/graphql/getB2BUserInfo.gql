@@ -1,0 +1,56 @@
+# ─── 1. Rol y permisos del usuario logueado ───────────────────────────────────
+# Proveedor: vtex.storefront-permissions
+# Retorna el role (id, name, slug) y lista de permissions de esta app
+query GetUserPermissions {
+  checkUserPermission @context(provider: "vtex.storefront-permissions") {
+    role {
+      id
+      name
+      slug
+    }
+    permissions
+  }
+}
+
+# ─── 2. Organización y centro de costo del usuario logueado ───────────────────
+# Proveedor: vtex.b2b-organizations-graphql
+# getOrganizationsByEmail ya no es storefront — se usa getMyOrganization
+query GetMyOrganization {
+  getOrganizationsByEmail @context(provider: "vtex.b2b-organizations-graphql") {
+    id
+    name
+    status
+    costCenters
+    priceTables
+    collections {
+      id
+    }
+    paymentTerms {
+      id
+      name
+    }
+  }
+}
+
+# ─── 3. Detalle del centro de costo activo del usuario ────────────────────────
+# Proveedor: vtex.b2b-organizations-graphql
+query GetCostCenter($id: ID!) {
+  getCostCenterById(id: $id) @context(provider: "vtex.b2b-organizations-graphql") {
+    id
+    name
+    organization
+    addresses {
+      addressId
+      addressType
+      city
+      state
+      country
+      postalCode
+      street
+    }
+    paymentTerms {
+      id
+      name
+    }
+  }
+}

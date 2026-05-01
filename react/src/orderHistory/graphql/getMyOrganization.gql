@@ -1,0 +1,13 @@
+# graphql/getMyOrganization.gql
+query GetActiveOrganizationsByEmail($email: String) {
+  getActiveOrganizationsByEmail(email: $email)
+    @context(provider: "vtex.b2b-organizations-graphql") {
+    id
+    orgId
+    costId
+    roleId
+    organizationName
+    organizationStatus
+    costCenterName
+  }
+}

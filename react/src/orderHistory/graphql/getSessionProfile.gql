@@ -1,0 +1,21 @@
+# graphql/getSessionProfile.gql
+query GetSessionProfile {
+  getSession @context(provider: "vtex.store-graphql") {
+    namespaces {
+      profile {
+        document {
+          value
+        }
+        email {
+          value
+        }
+        firstName {
+          value
+        }
+        isAuthenticated {
+          value
+        }
+      }
+    }
+  }
+}
